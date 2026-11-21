@@ -2,6 +2,8 @@
 
 # Magnetar --- SLH-DSA (FIPS 205) for Lux
 
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/magnetar&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/magnetar&ref=main&action=edit)
+
 Magnetar is the hash-based PQ leg. SLH-DSA has no aggregatable
 structure, so the SOUND production primitive is per-validator
 standalone (N independent signatures); the threshold variants either
