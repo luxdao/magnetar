@@ -1,4 +1,4 @@
-module github.com/luxfi/magnetar
+module lux.network/magnetar
 
 go 1.27.1
 

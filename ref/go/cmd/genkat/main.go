@@ -23,7 +23,7 @@ import (
 	"os"
 	"path/filepath"
 
-	pm "github.com/luxfi/magnetar/ref/go/pkg/magnetar"
+	pm "lux.network/magnetar/ref/go/pkg/magnetar"
 )
 
 // masterSeedHex is the head-of-file 48-byte seed from which every

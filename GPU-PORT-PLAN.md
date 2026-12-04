@@ -363,8 +363,8 @@ type PublicHashBatch interface {
 ```
 
 Wiring at `assembleSignatureBytes` and `ValidatorBatchVerify` is
-the same shape `luxfi/crypto/slhdsa/gpu.go` already uses for the
-existing `luxfi/accel`-based path: detect the substrate via
+the same shape `lux.network/crypto/slhdsa/gpu.go` already uses for the
+existing `lux.network/accel`-based path: detect the substrate via
 `accel.Available()`, route batches above the threshold to GPU,
 fall back to CPU for small batches.
 
@@ -373,7 +373,7 @@ fall back to CPU for small batches.
 ## 8. Expected throughput
 
 Conservative estimates (numbers grounded in the existing
-`luxfi/crypto/slhdsa` GPU benches and the published `shake256`
+`lux.network/crypto/slhdsa` GPU benches and the published `shake256`
 kernel performance on Apple M1 Max + NVIDIA H100):
 
 | Op | CPU 1-core (M1 Max) | GPU M1 Max Metal (batch 64) | GPU H100 (batch 256) |
@@ -435,7 +435,7 @@ seams. Vectors live at
 | `luxcpp/gpu` C ABI + plugin ABI extension (v8 → v9) | 2 days | tbd |
 | CPU oracle in `luxcpp/gpu/src/cpu_backend.cpp` | 2 days | tbd |
 | Magnetar Go-side `PublicHashBatch` interface + wiring | 3 days | tbd |
-| `luxfi/crypto/slhdsa/gpu.go` dispatch update | 1 day | tbd |
+| `lux.network/crypto/slhdsa/gpu.go` dispatch update | 1 day | tbd |
 | Bench suite + leaderboard cells | 2 days | tbd |
 | **Total** | **~27 days** | |
 

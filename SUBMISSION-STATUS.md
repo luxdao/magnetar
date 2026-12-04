@@ -172,11 +172,11 @@ Mirror Pulsar's 12-doc structure adapted to Magnetar's specifics:
 - `BLOCKERS.md` — Tier B → A path
 - `DEPLOYMENT-RUNBOOK.md` — v0.1 trust-model disclosure (v0.2.0 landed)
 - `README.md` — repo purpose + status
-- [`luxfi/quasar`](https://github.com/luxfi/quasar) — Polaris cert
+- [`lux.network/quasar`](https://github.com/luxdao/quasar) — Polaris cert
   profile depends on Magnetar maturing
-- [`luxfi/pulsar`](https://github.com/luxfi/pulsar) — template
+- [`lux.network/pulsar`](https://github.com/luxdao/pulsar) — template
   submission package to mirror at Phase 4
-- [`luxfi/lps/ROADMAP-CRYPTO-STACK.md`](https://github.com/luxfi/LPs/blob/main/ROADMAP-CRYPTO-STACK.md) — multi-year crypto stack plan
+- [`lux.network/lps/ROADMAP-CRYPTO-STACK.md`](https://github.com/luxdao/LPs/blob/main/ROADMAP-CRYPTO-STACK.md) — multi-year crypto stack plan
 
 ## Honest non-claims (at Tier A documentation shape; v0.3.0)
 

@@ -31,7 +31,7 @@ The full text of the grant is in **§3 Patent Grant** below.
 This document covers patent rights and patent posture for:
 
 - The **Magnetar threshold-signing construction** as implemented at
-  `github.com/luxfi/magnetar` (DKG → Round-1 commit → Round-2 reveal
+  `lux.network/magnetar` (DKG → Round-1 commit → Round-2 reveal
   → Combine).
 - The **reference implementation** in `ref/go/pkg/magnetar/`.
 - The **test-vector format** in `ref/go/cmd/genkat` and `vectors/`.
@@ -351,7 +351,7 @@ the defensive-termination clause in §3.2.
 - Document date: 2026-05-18
 - Construction version: Magnetar v0.3.0 (Tier A documentation shape
   complete)
-- Construction repository: <https://github.com/luxfi/magnetar>
+- Construction repository: <https://github.com/luxdao/magnetar>
 - License of this document: Creative Commons CC-BY-4.0 (so it
   can be freely reproduced in NIST submission packages and audit
   reports without modification).

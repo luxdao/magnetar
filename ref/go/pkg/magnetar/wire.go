@@ -12,7 +12,7 @@ package magnetar
 //   - the wire bytes of the signature (MAGS-framed),
 //
 // and obtain a bool answer with no additional state. This is the
-// surface luxfi/threshold/pkg/thresholdd consumes to publish
+// surface lux.network/threshold/pkg/thresholdd consumes to publish
 // Magnetar outputs over a JSON-RPC bus — and the surface independent
 // verifiers (other mpcd, bridge nodes, L1 verifier contracts) must
 // satisfy.
@@ -321,7 +321,7 @@ func UnmarshalGroupKey(b []byte) (*PublicKey, error) {
 }
 
 // VerifyBytes is the stateless verifier the threshold orchestration
-// layer (luxfi/threshold/pkg/thresholdd) needs to publish a
+// layer (lux.network/threshold/pkg/thresholdd) needs to publish a
 // signature over a JSON-RPC bus: it accepts the canonical wire
 // bytes of a GroupKey (MAGG frame) and a Signature (MAGS frame)
 // plus the message that was signed, and returns true iff the

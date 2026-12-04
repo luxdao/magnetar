@@ -46,7 +46,7 @@ consensus.
 
 ### 2. TEE-attested combiner pool --- OPT-IN PRODUCTION (sound under attested-hardware trust)
 
-`luxfi/threshold/protocols/slhdsa-tee`. For deployments that genuinely
+`lux.network/threshold/protocols/slhdsa-tee`. For deployments that genuinely
 need a SINGLE FIPS 205-shaped signature from a committee (custody,
 bridge signing), Magnetar routes Combine through a t-of-n
 attested-combiner pool, gated by the single profile function

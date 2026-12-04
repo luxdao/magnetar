@@ -615,7 +615,7 @@ func (e *ThbsSeEquivocationError) Evidence() ThbsSeEvidence {
 // it: a forger who lacks the share cannot produce a mask/masked pair that
 // unmasks to it. This surface is the research-only THBS-SE reconstruct path
 // where the share is available to the combiner; production finality slashes via
-// verified cert-equivocation (luxfi/consensus core/slashing), not this.
+// verified cert-equivocation (lux.network/consensus core/slashing), not this.
 func VerifyThbsSeEvidence(params *Params, ev ThbsSeEvidence, share []byte, msgPrior, msgNew []byte, bindingPrior, bindingNew *ThbsSeSlotBinding) bool {
 	if err := params.Validate(); err != nil {
 		return false

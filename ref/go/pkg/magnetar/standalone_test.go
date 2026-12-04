@@ -242,7 +242,7 @@ func TestVerifyAggregateCert_DuplicateValidator_DedupedAndCountedOnce(t *testing
 // TestVerifyAggregateCert_GPU_Provenance pins that the cert
 // verification path routes through the parallel-CPU dispatch
 // (the goroutine fork-join that mirrors
-// luxfi/crypto/slhdsa.VerifyBatch). Confirms a batch above the
+// lux.network/crypto/slhdsa.VerifyBatch). Confirms a batch above the
 // concurrent threshold takes the parallel tier.
 func TestVerifyAggregateCert_GPU_Provenance(t *testing.T) {
 	skipUnderRace(t)

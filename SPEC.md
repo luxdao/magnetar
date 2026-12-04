@@ -1,7 +1,7 @@
 # Magnetar v1.0 --- Normative specification
 
 This document is the normative specification of the two primitives
-shipped by `luxfi/magnetar` v1.0.
+shipped by `lux.network/magnetar` v1.0.
 
 Companion documents:
 
@@ -32,10 +32,10 @@ Production Magnetar therefore implements threshold **CERTIFICATION** over
 **INDEPENDENT** FIPS 205 SLH-DSA signatures -- never threshold signing:
 
 - **Permissionless (production default):** the weighted quorum certificate in
-  `luxfi/consensus` (`protocol/quasar/quorum_cert.go`). A quorum-weight subset
+  `lux.network/consensus` (`protocol/quasar/quorum_cert.go`). A quorum-weight subset
   of the validator set sign independently (1.1 below); a verifier checks the
   quorum predicate directly, or via a post-quantum STARK/FRI proof of those
-  verifications (P3Q, `luxfi/p3q`). No key material is shared, reconstructed,
+  verifications (P3Q, `lux.network/p3q`). No key material is shared, reconstructed,
   or combined.
 - **Trusted-hardware / custody (opt-in production):** the TEE-attested combiner
   pool -- honest trust-relocation (a host enters the TCB), NOT MPC. See
@@ -76,10 +76,10 @@ Trust model:
 
 - No DKG, no shared seed, no aggregator-in-TCB.
 - Per-validator slashing is attributable.
-- A post-quantum P3Q STARK/FRI proof (`luxfi/p3q`) compresses the N
+- A post-quantum P3Q STARK/FRI proof (`lux.network/p3q`) compresses the N
   independent signatures plus the weighted-quorum predicate into one
   succinct quorum certificate; the rollup is a separate primitive
-  (`luxfi/consensus` quorum_cert + `luxfi/p3q`). The earlier Groth16/bn254
+  (`lux.network/consensus` quorum_cert + `lux.network/p3q`). The earlier Groth16/bn254
   rollup is classical (pairing-based) and is superseded for PQ finality.
 
 ### 1.2 THBS-SE (permissionless threshold)
@@ -226,7 +226,7 @@ See `BLOCKERS.md`:
   reconstruction even transiently).
 - `MAGNETAR-PVSS-DKG-V11` --- the leaderless PVSS-DKG setup variant
   (v1.0 ships deterministic-dealer reference; production routes
-  through sibling `luxfi/threshold` DKG).
+  through sibling `lux.network/threshold` DKG).
 - `MAGNETAR-PROOF-TRACK-V11` --- EasyCrypt + Lean track for the
   THBS-SE construction shape.
 - `MAGNETAR-DUDECT-V11` --- v1.1 dudect harness.

@@ -71,7 +71,7 @@ guarantee the master was never resident — it was.
 - **Production default:** per-validator standalone (`standalone.go`) —
   N independent FIPS 205 signatures, no reconstruction anywhere.
 - **Opt-in trusted-hardware:** the TEE-attested combiner pool in
-  `luxfi/threshold/protocols/slhdsa-tee`. That relocates the
+  `lux.network/threshold/protocols/slhdsa-tee`. That relocates the
   reconstruction into a measured enclave; it ADDS a host to the TCB
   (trust-relocation), it is not MPC.
 

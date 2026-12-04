@@ -77,7 +77,7 @@ package magnetar
 //
 //   - ValidatorBatchVerify verifies N (pub, msg, sig) triples in
 //     parallel via the same goroutine fork-join pattern used in
-//     luxfi/crypto/slhdsa.VerifyBatch. Returns a bitmap of
+//     lux.network/crypto/slhdsa.VerifyBatch. Returns a bitmap of
 //     valid/invalid per signer.
 //
 //   - ValidatorAggregateCert is the wire envelope shipped in a
@@ -196,7 +196,7 @@ func PerValidatorKeypair(params *Params, rng io.Reader) (*PrivateKey, *PublicKey
 // ctx is intentionally omitted: this primitive is the wire-format
 // canonical sign. Bind chain-id / block-height into the message
 // upstream of this call (the consensus layer's transcript-hash
-// pattern handles this; see luxfi/consensus QuasarCert).
+// pattern handles this; see lux.network/consensus QuasarCert).
 //
 // If you need an explicit ctx, use Sign in sign.go directly.
 func ValidatorSign(sk *PrivateKey, rng io.Reader, message []byte) ([]byte, error) {
@@ -219,7 +219,7 @@ func ValidatorSign(sk *PrivateKey, rng io.Reader, message []byte) ([]byte, error
 //
 // Parallelism: above the validatorBatchConcurrentThreshold the
 // work is forked across GOMAXPROCS workers. The pattern mirrors
-// luxfi/crypto/slhdsa.VerifyBatch — when magnetar is embedded in a
+// lux.network/crypto/slhdsa.VerifyBatch — when magnetar is embedded in a
 // system that exports a GPU substrate (e.g. consensus quorum
 // verification routing through crypto/slhdsa.VerifyBatch with the
 // luxcpp/lux-accel SLH-DSA GPU plugin loaded), callers SHOULD

@@ -38,7 +38,7 @@ package magnetar
 // The PVSS / leaderless-DKG primitive is OUT OF SCOPE for this file
 // (and for the magnetar package). The protocol shape calls for the
 // committee to "run leaderless PVSS/DKG for slot-local key" in a
-// SIBLING primitive — luxfi/threshold's DKG package — and feed the
+// SIBLING primitive — lux.network/threshold's DKG package — and feed the
 // resulting (PK, [share_i]) tuple into NewThbsSeKeyFromShares
 // (thbsse.go). NewThbsSeKey (the deterministic-dealer variant) is the
 // KAT-reproducible reference that lives here for byte-identity

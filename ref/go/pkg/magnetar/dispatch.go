@@ -12,7 +12,7 @@ package magnetar
 // non-trivial batch size. Above the concurrent threshold the
 // per-signer Verify is forked across runtime.GOMAXPROCS workers
 // using the same fork-join pattern as
-// luxfi/crypto/slhdsa.VerifyBatch (gpu.go verifyBatchConcurrent).
+// lux.network/crypto/slhdsa.VerifyBatch (gpu.go verifyBatchConcurrent).
 //
 // The dispatch tier is observable via LastValidatorBatchTier so
 // the test suite can assert provenance — auditable evidence of
@@ -47,8 +47,8 @@ var (
 // ValidatorBatchTier is the dispatch tier the most recent
 // ValidatorBatchVerify call took. Exposed for the BatchVerify
 // provenance test; mirrors the slhdsa.DispatchTier shape from
-// luxfi/crypto/slhdsa/provenance.go but is local to magnetar.
-// When magnetar is embedded in a system using luxfi/crypto's GPU
+// lux.network/crypto/slhdsa/provenance.go but is local to magnetar.
+// When magnetar is embedded in a system using lux.network/crypto's GPU
 // substrate, callers should query slhdsa.GetProvenance() at the
 // upstream layer instead.
 type ValidatorBatchTier int
@@ -91,7 +91,7 @@ var validatorBatchConcurrentThreshold = 2
 // validatorBatchLastTier records the dispatch tier of the most
 // recent ValidatorBatchVerify call. Single-writer, eventually-
 // consistent — same model as
-// luxfi/crypto/slhdsa.pluginStrongSymbolCache.
+// lux.network/crypto/slhdsa.pluginStrongSymbolCache.
 //
 // Protected by a mutex (not atomic.Int32) because the test suite
 // needs read-after-write ordering visibility on Apple Silicon
@@ -113,7 +113,7 @@ func recordValidatorBatchTier(t ValidatorBatchTier) {
 // LastValidatorBatchTier returns the dispatch tier of the most
 // recent ValidatorBatchVerify call. Used by the BatchVerify
 // provenance test to confirm the parallel goroutine path is being
-// exercised. Mirrors luxfi/crypto/slhdsa.GetProvenance() in
+// exercised. Mirrors lux.network/crypto/slhdsa.GetProvenance() in
 // purpose — auditable evidence of dispatch behaviour at runtime.
 func LastValidatorBatchTier() ValidatorBatchTier {
 	validatorBatchLastTierMu.Lock()

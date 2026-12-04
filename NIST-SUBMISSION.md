@@ -23,7 +23,7 @@
 | Hash family | FIPS 202 SHA-3 / SHAKE; SP 800-185 cSHAKE256 / KMAC256 for Magnetar-specific transcript hashes |
 | Parameter sets | SLH-DSA-SHAKE-192s (NIST PQ Cat 3, recommended), SLH-DSA-SHAKE-192f (Cat 3 fast), SLH-DSA-SHAKE-256s (Cat 5) |
 | Round count | DKG = 3 rounds; threshold sign = 2 rounds (commit + reveal) |
-| Repository | <https://github.com/luxfi/magnetar> |
+| Repository | <https://github.com/luxdao/magnetar> |
 | Submission tag | `submission-2026-11-16` (planned) |
 | Latest tagged release | `v0.2.0` (this revision targets `v0.3.0`) |
 | License | BSD-3-Clause (code) + CC-BY-4.0 (PATENTS.md) |
@@ -161,7 +161,7 @@ The trust base for Magnetar at submission time reduces to:
 ## Reproducibility commitment
 
 ```bash
-git clone --branch submission-2026-11-16 https://github.com/luxfi/magnetar
+git clone --branch submission-2026-11-16 https://github.com/luxdao/magnetar
 cd magnetar
 GOWORK=off go build ./...
 GOWORK=off go test -count=1 -short -timeout 240s ./ref/go/pkg/magnetar/
@@ -191,7 +191,7 @@ should obtain byte-identical artifacts on reproduction.
 | Submission coordination | `mptc@lux.network` |
 | Patent / IP inquiries | `legal@lux.network` |
 | Security disclosure | `magnetar@lux.network` |
-| Public discussion | <https://github.com/luxfi/magnetar/discussions> |
+| Public discussion | <https://github.com/luxdao/magnetar/discussions> |
 | Primary maintainer | `z@lux.network` (Lux Industries, Inc.) |
 
 ## Roadmap (v0.4 and beyond)

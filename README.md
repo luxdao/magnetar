@@ -2,7 +2,7 @@
 
 # Magnetar --- SLH-DSA (FIPS 205) for Lux
 
-[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/magnetar&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/magnetar&ref=main&action=edit)
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/magnetar&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/magnetar&ref=main&action=edit)
 
 Magnetar is the hash-based PQ leg. SLH-DSA has no aggregatable
 structure, so the SOUND production primitive is per-validator
@@ -14,7 +14,7 @@ combiner).
 | Regime | Construction | Posture | Where |
 |---|---|---|---|
 | **Public-BFT consensus (DEFAULT, production)** | **Per-validator standalone** --- each validator holds its own FIPS 205 keypair, signs independently, consensus collects N signatures into a `ValidatorAggregateCert` | SOUND. No DKG, no dealer, no reconstruction. | `standalone.go` |
-| **Trusted-hardware / custody (opt-in, production)** | **TEE-attested combiner pool** | SOUND under an honest trust model: the seed is reconstructed inside a measured enclave on t hosts that must agree --- trust-relocation (adds a host to the TCB), NOT MPC. | `luxfi/threshold/protocols/slhdsa-tee` |
+| **Trusted-hardware / custody (opt-in, production)** | **TEE-attested combiner pool** | SOUND under an honest trust model: the seed is reconstructed inside a measured enclave on t hosts that must agree --- trust-relocation (adds a host to the TCB), NOT MPC. | `lux.network/threshold/protocols/slhdsa-tee` |
 | **Permissionless t-of-n threshold** | **THBS-SE** --- t-of-n committee, slot-bound commit-and-reveal, anyone-can-combine public combiner | RESEARCH-ONLY. The public combiner RECONSTRUCTS the full FIPS 205 master every signature (`ASSEMBLE-INVARIANT.md`). NOT no-leak. | `thbsse.go`, `thbsse_field.go`, `thbsse_assemble.go`, `slhdsa_internal.go` |
 
 All three produce FIPS 205 wire bytes that an unmodified verifier
@@ -169,12 +169,12 @@ is the production default.
 |---|---|
 | Standard | FIPS 205 SLH-DSA |
 | Production primitive | Per-validator standalone (`standalone.go`) --- SOUND |
-| Opt-in production | TEE-attested combiner pool (`luxfi/threshold/protocols/slhdsa-tee`) --- sound under attested-hardware trust |
+| Opt-in production | TEE-attested combiner pool (`lux.network/threshold/protocols/slhdsa-tee`) --- sound under attested-hardware trust |
 | Research-only | THBS-SE permissionless threshold --- reconstructs the master at the public combiner |
 | Reference implementation | `ref/go/pkg/magnetar/` --- pure Go, depends on `cloudflare/circl/sign/slhdsa` v1.6.3 |
 | KAT vectors | `vectors/{keygen,sign,verify,thbsse-sign}.json` (deterministic regeneration) |
 | Wire identity | All paths emit byte-identical FIPS 205 signatures; any unmodified slhdsa verifier accepts. Interop only --- not a confidentiality claim. |
-| Cert-profile role | Polaris profile in `luxfi/quasar` (hash-based leg of the cross-family PQ profile) |
+| Cert-profile role | Polaris profile in `lux.network/quasar` (hash-based leg of the cross-family PQ profile) |
 | Sibling primitives | Pulsar (FIPS 204 M-LWE), Corona (R-LWE) --- algorithmically distinct families |
 
 ## Headline tests
@@ -214,7 +214,7 @@ cd ref/go && GOWORK=off go test -count=1 -short -timeout 600s ./pkg/magnetar/...
 For deployments where an HSM-attested host is in the TCB by
 deployment policy (e.g. M-Chain bridge custody, A-Chain confidential
 compute), TEE-attestation-gated variants ship under
-`luxfi/threshold/protocols/{slhdsa,mldsa,rlwe}-tee` via the
+`lux.network/threshold/protocols/{slhdsa,mldsa,rlwe}-tee` via the
 `lux/mpc` sibling tree --- NOT in this package. Magnetar's role is
 the public-BFT and permissionless-threshold surface; the operator-
 controlled variants are decomplected into their own primitive slot.
@@ -222,7 +222,7 @@ controlled variants are decomplected into their own primitive slot.
 ## Where this is used
 
 The hash-based leg of the **Polaris** cert profile in
-[`luxfi/quasar`](https://github.com/luxfi/quasar) --- the
+[`lux.network/quasar`](https://github.com/luxdao/quasar) --- the
 maximum-assurance cross-family profile pairing lattice PQ (Pulsar
 M-LWE + Corona R-LWE) with hash-based PQ (Magnetar SLH-DSA).
 

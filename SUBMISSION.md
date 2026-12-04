@@ -45,14 +45,14 @@ load-bearing N1 claim.
 | Parameter sets | SLH-DSA-SHAKE-192s (recommended; NIST PQ Cat 3), SLH-DSA-SHAKE-192f (Cat 3 "fast"), SLH-DSA-SHAKE-256s (Cat 5) |
 | Round count | DKG = 3 rounds (Round-1 deal; Round-2 transcript digest; Round-3 share assembly). Threshold sign = 2 rounds (commit + reveal). |
 | Signature output | **Byte-identical to single-party FIPS 205 `slhdsa.SignDeterministic`** on the reconstructed master seed (the headline N1 claim) |
-| Repository | <https://github.com/luxfi/magnetar> (single canonical home: code, spec, KAT, runbook, cut tool) |
+| Repository | <https://github.com/luxdao/magnetar> (single canonical home: code, spec, KAT, runbook, cut tool) |
 | Algorithm source | This repository, `ref/go/pkg/magnetar/`. Latest tagged release at this revision: `v0.2.0` (Tier B); this revision targets `v0.3.0` (Tier A documentation shape complete). |
 | Tarball cut tool | `scripts/cut-submission.sh` (tags from `main`, regenerates KATs deterministically, runs the test suite, tars) |
 | Submission tag | `submission-YYYY-MM-DD` (cut from `main` at deadline) |
 | Spec | `SPEC.md` (in-tree construction specification) |
 | License | BSD-3-Clause (code) — see `LICENSE` |
 | Patent posture | **Royalty-free grant** — see `PATENTS.md`. Lux Industries grants a worldwide, royalty-free, irrevocable patent license to any implementation conformant to the Magnetar construction released under BSD-3-Clause or compatible OSI license, OR any NIST MPTC / PQC / ACVP submission, validation, or interoperability test. Defensive termination mirrors Apache-2.0 §3. |
-| Sibling submissions | **Pulsar** ([`luxfi/pulsar`](https://github.com/luxfi/pulsar)) — M-LWE threshold ML-DSA with FIPS 204 byte-equality (Tier A, sister submission). **Corona** ([`luxfi/corona`](https://github.com/luxfi/corona)) — R-LWE threshold (Tier A documentation shape; no FIPS standard target). Independent submissions; reviewable separately. |
+| Sibling submissions | **Pulsar** ([`lux.network/pulsar`](https://github.com/luxdao/pulsar)) — M-LWE threshold ML-DSA with FIPS 204 byte-equality (Tier A, sister submission). **Corona** ([`lux.network/corona`](https://github.com/luxdao/corona)) — R-LWE threshold (Tier A documentation shape; no FIPS standard target). Independent submissions; reviewable separately. |
 
 ## Headline claim
 
@@ -83,7 +83,7 @@ is empirically realized by `TestN1_ByteEquality_*` over
 ## Algorithm scope
 
 The algorithm being submitted is the Magnetar implementation at
-`luxfi/magnetar` v0.3.0. The single-party signing primitive is
+`lux.network/magnetar` v0.3.0. The single-party signing primitive is
 FIPS 205 SLH-DSA, **unchanged in its math** (via `cloudflare/circl`'s
 audited Go reference), plus the following production threshold
 lifecycle layers that FIPS 205 does not specify (these are
@@ -330,8 +330,8 @@ What Magnetar DOES offer at this submission-time:
 | Submission | Hardness basis | Round count | Output story | NIST class |
 |---|---|---|---|---|
 | **Magnetar** (this) | Hash-based (FIPS 205 SLH-DSA collision/preimage resistance) | DKG=3 + sign=2 | **Byte-equal to single-party FIPS 205 SLH-DSA on reconstructed seed** | N1 (+ N4-analog at v0.4) |
-| **Pulsar** ([`luxfi/pulsar`](https://github.com/luxfi/pulsar)) | Module-LWE (FIPS 204 ML-DSA) | 2 | Byte-equal to FIPS 204 ML-DSA-65 | N1 + N4 |
-| **Corona** ([`luxfi/corona`](https://github.com/luxfi/corona)) | Ring-LWE (Boschini et al. ePrint 2024/1113) | 2 | Construction-level interchangeable; no NIST standard target | N1 + N4 |
+| **Pulsar** ([`lux.network/pulsar`](https://github.com/luxdao/pulsar)) | Module-LWE (FIPS 204 ML-DSA) | 2 | Byte-equal to FIPS 204 ML-DSA-65 | N1 + N4 |
+| **Corona** ([`lux.network/corona`](https://github.com/luxdao/corona)) | Ring-LWE (Boschini et al. ePrint 2024/1113) | 2 | Construction-level interchangeable; no NIST standard target | N1 + N4 |
 | FROST (academic upstream) | Discrete log / Schnorr | 2 | EdDSA-compatible | not MPTC |
 
 The hash-based / M-LWE / R-LWE triple is intentional. Lux's Polaris
@@ -348,7 +348,7 @@ Class N1 candidate (with N4-analog roadmap).
 - Submission coordination: <mptc@lux.network>
 - Security disclosure: see `SECURITY.md` (when present) or
   `magnetar@lux.network`
-- Public discussion: <https://github.com/luxfi/magnetar/discussions>
+- Public discussion: <https://github.com/luxdao/magnetar/discussions>
 
 ## Reproducibility commitment
 
@@ -366,4 +366,4 @@ Drift is a build bug; please open an issue.
 - Date: 2026-05-18
 - Submission package version: Magnetar v0.3.0 (Tier A documentation
   shape complete)
-- Underlying library version at this revision: `luxfi/magnetar v0.3.0`
+- Underlying library version at this revision: `lux.network/magnetar v0.3.0`

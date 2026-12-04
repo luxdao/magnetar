@@ -129,7 +129,7 @@ package magnetar
 //     zeroizes it (inherent SLH-DSA cost; not eliminated by naming).
 //
 // To guarantee no party holds M even for pk derivation, use the TEE
-// path (sibling primitive at luxfi/threshold/protocols/slhdsa-tee) or
+// path (sibling primitive at lux.network/threshold/protocols/slhdsa-tee) or
 // the dealer path (NewThbsSeKey, dealer-in-TCB-for-setup-only). A
 // multi-party SHAKE evaluation that derives pk without reconstructing M
 // is open research (multi-second per setup).
@@ -974,7 +974,7 @@ func (tr *PVSSTranscript) RevealsMaster() bool {
 //     reconstruction is the inherent cost; it is NOT published. If you
 //     need NO party to ever hold M (not even transiently for pk
 //     derivation), you must run the TEE-attested path
-//     (luxfi/threshold/protocols/slhdsa-tee) or the dealer path
+//     (lux.network/threshold/protocols/slhdsa-tee) or the dealer path
 //     (NewThbsSeKey) where the dealer is in the TCB for setup only.
 //
 //  2. With hash-based commitments (cSHAKE256 over coefficients), a
@@ -1292,7 +1292,7 @@ func pvssCommitShapeOK(params *Params, threshold int, contrib PVSSPublicContribu
 // or deriving anything SLH-DSA-shaped from a shared seed touches the
 // seed. Deployments that must guarantee NO party ever holds M (not
 // even transiently for pk derivation) route this through the
-// TEE-attested path (luxfi/threshold/protocols/slhdsa-tee) or use the
+// TEE-attested path (lux.network/threshold/protocols/slhdsa-tee) or use the
 // dealer path. The buffer name `lagrangeScratch` is incidental; it is
 // not a security property.
 func deriveDKGPublicKey(tr *PVSSTranscript, qualified map[uint32]struct{}) (*PublicKey, error) {

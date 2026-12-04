@@ -1,7 +1,7 @@
-# Cryptographer sign-off --- luxfi/magnetar
+# Cryptographer sign-off --- lux.network/magnetar
 
 Internal review of the Magnetar SLH-DSA implementation at `main` of
-`github.com/luxfi/magnetar`. Reviewer: cryptographer agent (internal).
+`lux.network/magnetar`. Reviewer: cryptographer agent (internal).
 
 ## Summary
 
@@ -16,12 +16,12 @@ threshold paths are NOT blessed as no-leak.
   modes. The aggregate-cert verifier handles unknown-validator +
   pubkey-mismatch and parallel-CPU dispatch with observable provenance.
 
-- **TEE-attested combiner pool** (`luxfi/threshold/protocols/slhdsa-tee`):
+- **TEE-attested combiner pool** (`lux.network/threshold/protocols/slhdsa-tee`):
   **APPROVED under an explicit attested-hardware trust model.** The
   seed is reconstructed inside a measured enclave on t hosts that must
   agree. This is trust-relocation (adds a host to the TCB), NOT MPC.
   The five `TestMagnetarCombine_*` gates build and pass under `-race`
-  after the `luxfi/zap` v0.3.1 bump in `luxfi/threshold`.
+  after the `lux.network/zap` v0.3.1 bump in `lux.network/threshold`.
 
 - **Permissionless THBS-SE** (`thbsse.go`, `thbsse_assemble.go`): **NOT
   APPROVED as a no-leak / no-host-in-TCB primitive.** The public

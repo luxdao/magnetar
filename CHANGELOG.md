@@ -197,7 +197,7 @@ duration of the SHAKE absorb. A coredump or /proc/self/mem dump at
 exactly the right wall-clock instant would observe them. Closing
 this gap requires either full MPC over the SHAKE-256 hash tree
 (open research) or a TEE-attested host in the TCB
-(`luxfi/threshold/protocols/slhdsa-tee`). The strict-atom discipline
+(`lux.network/threshold/protocols/slhdsa-tee`). The strict-atom discipline
 is the strictest available without crossing into either regime;
 see `ASSEMBLE-INVARIANT.md`.
 
@@ -261,7 +261,7 @@ internals.
     setup_transcript). The dealer is in the TCB FOR SETUP ONLY;
     once NewThbsSeKey returns no party including the dealer holds
     the master seed. Production deployments run the leaderless
-    PVSS-DKG path via the sibling `luxfi/threshold` DKG package
+    PVSS-DKG path via the sibling `lux.network/threshold` DKG package
     and feed the result into the wire-equivalent share envelope.
   - `ThbsSeRound1(params, share, binding, msg, guard, rng) -> (r1, r2, error)`
     --- per-party Round-1 commit + Round-2 reveal pair. Idempotent
@@ -320,7 +320,7 @@ internals.
   `thbsse_field.go`.
 - `ref/go/pkg/magnetar/dkg.go` + `dkg_test.go` --- legacy DKG
   primitives; the leaderless PVSS-DKG path now lives in the sibling
-  `luxfi/threshold` DKG package.
+  `lux.network/threshold` DKG package.
 - `ref/go/pkg/magnetar/e2e_test.go`, `fuzz_test.go`,
   `n1_byte_equality_test.go` --- legacy tests tied to the
   deleted threshold path. Equivalent coverage lives in
@@ -405,7 +405,7 @@ policy), the threshold form is correct.
   - `ValidatorBatchVerify(params, pubs, msgs, sigs) → ([]bool, error)`
     — parallel-CPU batch verify returning per-signer bitmap.
     Routes through the same goroutine fork-join pattern as
-    `luxfi/crypto/slhdsa.VerifyBatch`.
+    `lux.network/crypto/slhdsa.VerifyBatch`.
   - `ValidatorAggregateCert{Mode, Signers, PubKeys, Sigs}` —
     parallel-slices wire envelope for N per-validator signatures
     over a single message. Sibling shape to `AggregatedSignature`
@@ -566,7 +566,7 @@ This release introduces TWO new signing modes:
   - `VerifyAggregated(params, agg, knownValidators) → (count, err)` —
     per-bundle verify with parallel-CPU dispatch; returns the count
     of valid signers (policy decision lives at the consumer).
-  - Parallel-CPU dispatch mirrors `luxfi/crypto/slhdsa.VerifyBatch`
+  - Parallel-CPU dispatch mirrors `lux.network/crypto/slhdsa.VerifyBatch`
     goroutine fork-join pattern. `LastVerifyAggregatedTier()`
     exposes the dispatch provenance for the BatchVerify test.
 - **`pkg/magnetar/aggregate_test.go`** — 10 tests covering single-
@@ -784,7 +784,7 @@ Initial Magnetar research-stage commit.
 This CHANGELOG covers the Magnetar library + NIST MPTC submission
 package. Sibling submissions:
 
-- `luxfi/pulsar` — M-LWE threshold ML-DSA-65 (FIPS 204 byte-equal),
+- `lux.network/pulsar` — M-LWE threshold ML-DSA-65 (FIPS 204 byte-equal),
   Tier A reference at v1.0.7.
-- `luxfi/corona` — R-LWE threshold signature (Boschini ePrint
+- `lux.network/corona` — R-LWE threshold signature (Boschini ePrint
   2024/1113), Tier A documentation shape at v0.6.0.

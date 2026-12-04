@@ -232,7 +232,7 @@ profile):
 | OCaml runtime | YES (EC is OCaml) | NO | NO |
 | Go toolchain | YES (Go reference) | YES (Go reference; primary) | YES (Go reference) |
 | `cloudflare/circl` FIPS 205 | NO (Pulsar uses FIPS 204) | YES (FIPS 205 single-party kernel) | NO (R-LWE; no FIPS standard) |
-| `luxfi/lattice/v7` (lattigo fork) | NO | NO | YES (R-LWE primitives) |
+| `lux.network/lattice/v7` (lattigo fork) | NO | NO | YES (R-LWE primitives) |
 | `crypto/subtle` (or local CT helpers) | YES | YES (local `ctEqualSlice` / `ctEqual32`) | YES |
 | `golang.org/x/crypto/sha3` | YES | YES | YES |
 | NIST standard target | FIPS 204 ML-DSA | FIPS 205 SLH-DSA | none (Boschini ePrint 2024/1113) |

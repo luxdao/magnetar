@@ -12,7 +12,7 @@ deployment risk.
 | Primitive | Trust model | No-leak / sound | Use case |
 |---|---|---|---|
 | `ValidatorSign` + `VerifyAggregateCert` (per-validator standalone, `standalone.go`) | Per-validator standalone keys, no shared seed, NO reconstruction | YES (SOUND) | **Lux public-BFT validator quorum (PRODUCTION DEFAULT)** |
-| TEE-attested combiner pool (`luxfi/threshold/protocols/slhdsa-tee`) | Seed reconstructed INSIDE a measured enclave on t hosts; trust-relocation (adds a host to the TCB), NOT MPC | YES under attested-hardware trust | Opt-in custody / single-signature certificates |
+| TEE-attested combiner pool (`lux.network/threshold/protocols/slhdsa-tee`) | Seed reconstructed INSIDE a measured enclave on t hosts; trust-relocation (adds a host to the TCB), NOT MPC | YES under attested-hardware trust | Opt-in custody / single-signature certificates |
 | `NewThbsSeKey` + `ThbsSeRound1` + `Combine` (THBS-SE, `thbsse.go`) | t-of-n committee, public combiner that **RECONSTRUCTS the full FIPS 205 master every signature** | NO --- RESEARCH-GRADE; whoever runs Combine sees the seed (a host IS effectively in the TCB) | Permissionless threshold ONLY where the combiner host is trusted by policy. NOT no-leak. |
 
 ### Quick decision
@@ -32,7 +32,7 @@ deployment risk.
 - **HSM-attested MPC custody** (M-Chain bridge custody, A-Chain
   confidential compute) --> NOT in this package. Operator-controlled
   MPC custody uses TEE-attestation-gated variants shipped under
-  `luxfi/threshold/protocols/{slhdsa,mldsa,rlwe}-tee` via the
+  `lux.network/threshold/protocols/{slhdsa,mldsa,rlwe}-tee` via the
   `lux/mpc` sibling tree.
 
 ## 1. Per-validator standalone (production primary)
@@ -74,7 +74,7 @@ bytes; the consensus layer's wire format wraps them.
 
 Bind chain-id / block-height / consensus epoch into the message
 upstream of this call --- the consensus layer's transcript-hash
-pattern handles this (see `luxfi/consensus` QuasarCert).
+pattern handles this (see `lux.network/consensus` QuasarCert).
 
 ### 1.3 Verification
 
@@ -120,7 +120,7 @@ ceremonies. Either:
 
 1. Wait for v1.1 strict-atom-assembly.
 2. Route the threshold signing via the TEE-attested variants at
-   `luxfi/threshold/protocols/slhdsa-tee` (operator-controlled MPC
+   `lux.network/threshold/protocols/slhdsa-tee` (operator-controlled MPC
    custody, host in TCB by policy).
 3. Use per-validator standalone instead --- the public-BFT primary
    has no seed reconstruction at any point.
@@ -145,7 +145,7 @@ shares `Shares[]`, the setup transcript `SetupTranscript`, and
 metadata `(Threshold, N, Params)`.
 
 Production deployments needing the leaderless PVSS-DKG variant
-route through the sibling `luxfi/threshold` DKG package; that
+route through the sibling `lux.network/threshold` DKG package; that
 DKG produces shares in the SAME wire-shape envelope. See
 `BLOCKERS.md::MAGNETAR-PVSS-DKG-V11` for the v1.1 closure path.
 

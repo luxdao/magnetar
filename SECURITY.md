@@ -5,7 +5,7 @@ canonical Combine paths, parameterised by the chain-security profile
 the embedding consensus layer publishes.
 
 It is the load-bearing prose for the strict-PQ profile gate landed at
-2026-06-01 in `luxfi/threshold/pkg/thresholdd/magnetar.go` (Combine
+2026-06-01 in `lux.network/threshold/pkg/thresholdd/magnetar.go` (Combine
 gate + t-of-n attested-combiner pool).
 
 ---
@@ -66,17 +66,17 @@ posture.
 For deployments that cannot tolerate the microsecond residency
 window --- regulated custody, sovereign settlement, high-value
 bridge --- the `strict-PQ` profile requires that every Combine route
-through the `luxfi/threshold/protocols/slhdsa-tee` package. In this
+through the `lux.network/threshold/protocols/slhdsa-tee` package. In this
 path:
 
 1. The wrapped master seed lives at-rest in an HSM
-   (`luxfi/mpc/pkg/hsm.Provider` --- file, AWS KMS, Azure Key Vault,
+   (`lux.network/mpc/pkg/hsm.Provider` --- file, AWS KMS, Azure Key Vault,
    GCP Cloud KMS).
 2. The seed is **only** unwrapped inside a hardware-attested TEE
    (SEV-SNP / TDX / NRAS) whose binary + firmware chain-validate to
    the vendor root (AMD KDS / Intel PCS / NVIDIA NRAS JWKS) and whose
    measurement matches the operator-asserted RIM digest.
-3. Each sign call is gated by `luxfi/mpc/pkg/kms.ReleaseGate.Issue`
+3. Each sign call is gated by `lux.network/mpc/pkg/kms.ReleaseGate.Issue`
    (fresh single-use nonce + epoch) and `Release` (RIM allowlist +
    hardware allowlist + Require* issuers).
 4. The FIPS 205 master bytes only ever exist inside the measured
@@ -95,9 +95,9 @@ without any awareness of the TEE substrate.
 
 The dispatcher-side gate is the single function
 `magnetarRefuseUnderStrictPQ` at
-`luxfi/threshold/pkg/thresholdd/magnetar.go`. It mirrors the
+`lux.network/threshold/pkg/thresholdd/magnetar.go`. It mirrors the
 precompile-side gate `contract.RefuseUnderStrictPQ` in
-`luxfi/precompile/contract/strict_pq.go` and follows the same
+`lux.network/precompile/contract/strict_pq.go` and follows the same
 discipline:
 
 - ONE function (no duplication across schemes).
@@ -124,7 +124,7 @@ Under `ProfileLegacyCompat` (default):
 ## 4. T-of-n attested-combiner pool
 
 The strict-PQ Combine path is **not single-host**. The pool at
-`luxfi/threshold/protocols/slhdsa-tee/pool.go` registers `n` attested
+`lux.network/threshold/protocols/slhdsa-tee/pool.go` registers `n` attested
 combiner endpoints; each holds an independently provisioned
 `slhdsa-tee.Signer` (independent wrapped seed). Combine selects the
 first `t` members whose attestation freshness is inside the rotation
@@ -182,9 +182,9 @@ kinds are:
 
 | Kind        | Vendor string       | Verifier status                                    |
 |-------------|---------------------|----------------------------------------------------|
-| `sev_snp`   | `amd.sev.snp`       | PRODUCTION (`luxfi/mpc/cc/attest/sev.go` + go-sev-guest) |
-| `tdx`       | `intel.tdx`         | STUB (`luxfi/mpc/cc/attest/tdx.go`, ErrNotImplemented; tracked #222 stage 2) |
-| `nras`      | `nvidia.nras.v1`    | STUB (`luxfi/mpc/cc/attest/nras.go`, ErrNotImplemented; tracked #222 stage 3) |
+| `sev_snp`   | `amd.sev.snp`       | PRODUCTION (`lux.network/mpc/cc/attest/sev.go` + go-sev-guest) |
+| `tdx`       | `intel.tdx`         | STUB (`lux.network/mpc/cc/attest/tdx.go`, ErrNotImplemented; tracked #222 stage 2) |
+| `nras`      | `nvidia.nras.v1`    | STUB (`lux.network/mpc/cc/attest/nras.go`, ErrNotImplemented; tracked #222 stage 3) |
 
 **Production today:** strict-PQ deployments MUST use SEV-SNP. TDX and
 NRAS chain-validators are stubs that return `ErrNotImplemented` ---
@@ -279,7 +279,7 @@ underlying CSP enclave guarantee.
 ## 8. Verification
 
 The gate is exercised end-to-end at
-`luxfi/threshold/pkg/thresholdd/magnetar_tee_gate_test.go`:
+`lux.network/threshold/pkg/thresholdd/magnetar_tee_gate_test.go`:
 
 - `TestMagnetarCombine_StrictPQProfile_RequiresTEE` --- strict-PQ
   refuses `Sign` / `Sign_Ctx`; permits `Combine_TEE` only when pool
@@ -305,11 +305,11 @@ SEV-SNP fixture (`pkg/thresholdd/testdata/sev_snp_attestation_milan.bin`,
 - Strict-atom Combine load-bearing prose: `ASSEMBLE-INVARIANT.md`.
 - Strict-atom KAT: `TestSlhdsaInternal_ByteEqualToCirclSign`.
 - Profile sentinel value: `slhdsatee.ProfileStrictPQ`
-  (`luxfi/threshold/protocols/slhdsa-tee/profile.go`).
+  (`lux.network/threshold/protocols/slhdsa-tee/profile.go`).
 - Precompile-side strict-PQ gate (analogous):
-  `luxfi/precompile/contract/strict_pq.go`.
+  `lux.network/precompile/contract/strict_pq.go`.
 - Pool implementation:
-  `luxfi/threshold/protocols/slhdsa-tee/pool.go`.
+  `lux.network/threshold/protocols/slhdsa-tee/pool.go`.
 - Chain attestation verifiers:
-  `luxfi/mpc/cc/attest/{sev,tdx,nras}.go`.
+  `lux.network/mpc/cc/attest/{sev,tdx,nras}.go`.
 - Magnetar v1.0 → v1.1 strict-atom closure: `CHANGELOG.md` v1.1.0.

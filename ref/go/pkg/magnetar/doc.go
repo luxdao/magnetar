@@ -54,7 +54,7 @@
 // TEE-only seed-reconstruction (for institutional MPC custody
 // where an attestation-pinned host is in the TCB by policy) is
 // NOT shipped by this package; it lives at
-// luxfi/threshold/protocols/slhdsa-tee. Magnetar is the
+// lux.network/threshold/protocols/slhdsa-tee. Magnetar is the
 // public-BFT and permissionless surface.
 //
 //	# Architectural framing

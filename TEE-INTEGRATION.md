@@ -5,7 +5,7 @@ Magnetar's TEE-attested production surface. It is the load-bearing
 prose for the `strict-PQ` chain profile at deployment time.
 
 > **Decomplecting discipline.** The TEE integration is the
-> SIBLING package at `luxfi/threshold/protocols/slhdsa-tee` ---
+> SIBLING package at `lux.network/threshold/protocols/slhdsa-tee` ---
 > NOT a new field on the magnetar primitive. Magnetar stays the
 > hash-tree arithmetic; slhdsa-tee composes the trust root +
 > attestation + HSM + approval flow. The two compose by function
@@ -65,7 +65,7 @@ prose for the `strict-PQ` chain profile at deployment time.
 - **No knowledge of**: TEE, HSM, approval, gate, attestation.
   Pure crypto.
 
-### 2.2 slhdsa-tee.Signer (sibling, `luxfi/threshold/protocols/slhdsa-tee`)
+### 2.2 slhdsa-tee.Signer (sibling, `lux.network/threshold/protocols/slhdsa-tee`)
 
 - **Lane**: institutional-custody composition. The full
   attested-release flow that ends in a magnetar.Sign call.
@@ -93,21 +93,21 @@ prose for the `strict-PQ` chain profile at deployment time.
   `ErrMagnetarStaleAttestation`, `ErrMagnetarInsufficientQuorum`,
   `ErrMagnetarSignatureDivergence`.
 
-### 2.4 cc/attest (sibling, `luxfi/mpc/cc/attest`)
+### 2.4 cc/attest (sibling, `lux.network/mpc/cc/attest`)
 
 - **Lane**: vendor evidence chain validation. Maps from
   vendor-framed quote bytes to `VerifiedReport`
   (Vendor + IssuedAt + ReportData).
 - **Status**: SEV-SNP PRODUCTION; TDX + NRAS STUB.
 
-### 2.5 hsm.Provider (sibling, `luxfi/mpc/pkg/hsm`)
+### 2.5 hsm.Provider (sibling, `lux.network/mpc/pkg/hsm`)
 
 - **Lane**: at-rest seed wrap. Implementations include file
   (dev), AWS KMS, Azure Key Vault, GCP Cloud KMS.
 - **Inputs**: `keyID, ctx`.
 - **Output**: wrapped (or AEAD-sealed) bytes.
 
-### 2.6 kms.ReleaseGate (sibling, `luxfi/mpc/pkg/kms`)
+### 2.6 kms.ReleaseGate (sibling, `lux.network/mpc/pkg/kms`)
 
 - **Lane**: fresh-nonce + policy-bound release decision.
 - **Issue**: returns `(nonce, epoch)` for a job; must be presented
@@ -116,7 +116,7 @@ prose for the `strict-PQ` chain profile at deployment time.
   Attestation, Ctx}` and returns a `SealedSessionKey` if
   policy + attestation pass.
 
-### 2.7 approval.ApprovalProvider (sibling, `luxfi/mpc/pkg/approval`)
+### 2.7 approval.ApprovalProvider (sibling, `lux.network/mpc/pkg/approval`)
 
 - **Lane**: out-of-band human / programmatic approval of a sign
   intent. Used when `Config.ApprovalRequired = true`.
@@ -130,12 +130,12 @@ prose for the `strict-PQ` chain profile at deployment time.
 The profile gate is **the only** decomplecting point between the
 permissionless and strict-PQ paths. The function is
 `magnetarRefuseUnderStrictPQ` at
-`luxfi/threshold/pkg/thresholdd/magnetar.go:242`. It mirrors:
+`lux.network/threshold/pkg/thresholdd/magnetar.go:242`. It mirrors:
 
 - `RefuseUnderStrictPQ` at
-  `luxfi/precompile/contract/strict_pq.go` (precompile-side gate
+  `lux.network/precompile/contract/strict_pq.go` (precompile-side gate
   consulted at the top of every classical precompile's `Run`).
-- `RefuseUnderStrictPQ` at `luxfi/threshold/pkg/thresholdd/
+- `RefuseUnderStrictPQ` at `lux.network/threshold/pkg/thresholdd/
   profile.go` (per-request chain-ID resolver gate for HTTP
   503 mapping).
 
@@ -155,7 +155,7 @@ permissionless and strict-PQ paths. The function is
 
 Operators rotating a chain into strict-PQ MUST follow:
 
-1. Flip the chain profile in `luxfi/node` ChainConfig.
+1. Flip the chain profile in `lux.network/node` ChainConfig.
 2. Flip the magnetar dispatcher's profile via
    `magnetarScheme.SetChainSecurityProfile(ProfileStrictPQ)`.
 3. Wire a `CombinerPool` via `SetCombinerPool` with at least
@@ -180,7 +180,7 @@ Until all three steps complete, the dispatcher fail-closes:
 
 ### 4.1 NVIDIA Confidential Computing (H100 / H200 / B200) integration
 
-When `luxfi/mpc/cc/attest/nras.go` ships its production chain
+When `lux.network/mpc/cc/attest/nras.go` ships its production chain
 validator (NVIDIA Remote Attestation Service, `nvtrust` SDK
 integration), the operator's CombinerPool config adds
 `"nvidia.nras.v1": {}` to KnownIssuers. Each attested member's
@@ -223,7 +223,7 @@ All four paths emit byte-identical FIPS 205 wire bytes.
 The following is a minimal operator-side reference for wiring a
 `strict-PQ` chain into the magnetar dispatcher with NVIDIA
 Confidential Compute. It is NOT in this repo (the TEE primitives
-live at `luxfi/threshold/protocols/slhdsa-tee`); reproduced here
+live at `lux.network/threshold/protocols/slhdsa-tee`); reproduced here
 for the spec's completeness.
 
 ```go
@@ -233,13 +233,13 @@ import (
     "context"
     "time"
 
-    "github.com/luxfi/mpc/cc/attest"
-    "github.com/luxfi/mpc/pkg/approval"
-    "github.com/luxfi/mpc/pkg/hsm"
-    "github.com/luxfi/mpc/pkg/kms"
-    magnetar "github.com/luxfi/magnetar/ref/go/pkg/magnetar"
-    slhdsatee "github.com/luxfi/threshold/protocols/slhdsa-tee"
-    "github.com/luxfi/threshold/pkg/thresholdd"
+    "lux.network/mpc/cc/attest"
+    "lux.network/mpc/pkg/approval"
+    "lux.network/mpc/pkg/hsm"
+    "lux.network/mpc/pkg/kms"
+    magnetar "lux.network/magnetar/ref/go/pkg/magnetar"
+    slhdsatee "lux.network/threshold/protocols/slhdsa-tee"
+    "lux.network/threshold/pkg/thresholdd"
 )
 
 // configureMagnetarStrictPQ wires a strict-PQ Magnetar dispatcher
@@ -353,7 +353,7 @@ package itself stays pure.
 ## 7. Verification end-to-end
 
 Pinned by `magnetar_tee_gate_test.go` in
-`luxfi/threshold/pkg/thresholdd/`:
+`lux.network/threshold/pkg/thresholdd/`:
 
 - `TestMagnetarCombine_StrictPQProfile_RequiresTEE` --- strict-PQ
   refuses `Sign` and `Sign_Ctx`; permits `Combine_TEE` only when

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # scripts/cut-submission.sh — produce the NIST MPTC submission tarball.
 #
-# The `luxfi/magnetar` repository is the single canonical home for the
+# The `lux.network/magnetar` repository is the single canonical home for the
 # submission: spec (SPEC.md), Go reference implementation under
 # ref/go/pkg/magnetar/, deterministic KAT generator under
 # ref/go/cmd/genkat, KAT vectors under vectors/, the deployment runbook,

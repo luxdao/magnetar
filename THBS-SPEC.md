@@ -1,6 +1,6 @@
 # Magnetar THBS-SE v1.0 --- Threshold Hash-Based Signatures with Selected-Element Reconstruction
 
-> Subpackage: `github.com/luxfi/magnetar/ref/go/pkg/magnetar`
+> Subpackage: `lux.network/magnetar/ref/go/pkg/magnetar`
 > Status: v1.0.0 normative spec.
 
 ## What this is
@@ -78,7 +78,7 @@ combine moment could observe the seed).
 ```
 
 Production deployments run the leaderless PVSS-DKG path via the
-sibling `luxfi/threshold` DKG package and feed the result into the
+sibling `lux.network/threshold` DKG package and feed the result into the
 same wire-shape share envelope. v1.0 reference ships a
 deterministic-dealer setup (`NewThbsSeKey`) for KAT determinism.
 
@@ -200,7 +200,7 @@ inputs). The 8-th test gate
 - `VerifyThbsSeEvidence(params, ev, msgPrior, msgNew, bindingPrior, bindingNew) -> bool`
 - `VerifyThbsSeShareEvidence(params, ev, binding, msg) -> bool`
 
-Stateless wire dispatch (consumed by `luxfi/threshold/pkg/thresholdd`):
+Stateless wire dispatch (consumed by `lux.network/threshold/pkg/thresholdd`):
 
 - `VerifyBytes(gpkBytes, message, sigBytes) -> bool`
 - `VerifyBytesCtx(gpkBytes, message, ctx, sigBytes) -> bool`

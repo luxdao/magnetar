@@ -10,7 +10,7 @@ Magnetar ships ONE construction to each of three deployment regimes:
 | Regime | Construction | Posture |
 |---|---|---|
 | **Permissionless public-BFT (DEFAULT, production)** | Per-validator standalone (`standalone.go`) | SOUND. Each validator holds its own FIPS 205 keypair, signs independently; consensus collects N signatures into a `ValidatorAggregateCert`. No DKG, no dealer, no reconstruction anywhere. |
-| **Trusted-hardware / custody (opt-in, production)** | TEE-attested combiner pool (`luxfi/threshold/protocols/slhdsa-tee`) | SOUND under an explicit, honest trust model: the whole seed is reconstructed INSIDE a measured enclave on t hosts that must agree. This is TRUST-RELOCATION (it adds a host to the TCB), NOT MPC. |
+| **Trusted-hardware / custody (opt-in, production)** | TEE-attested combiner pool (`lux.network/threshold/protocols/slhdsa-tee`) | SOUND under an explicit, honest trust model: the whole seed is reconstructed INSIDE a measured enclave on t hosts that must agree. This is TRUST-RELOCATION (it adds a host to the TCB), NOT MPC. |
 | **Permissionless threshold THBS-SE (RESEARCH-ONLY)** | `thbsse.go` + `thbsse_assemble.go` + PVSS-DKG | RESEARCH-GRADE. The public combiner reconstructs the full FIPS 205 master every signature. Do NOT present as production or "no host in the TCB at sign time". |
 
 The hash-based-signature literature is unambiguous that this is
@@ -57,9 +57,9 @@ path stays RESEARCH-ONLY.
 
 The strict-PQ / custody regime routes Combine through a t-of-n
 attested-combiner pool in
-`luxfi/threshold/protocols/slhdsa-tee/pool.go`, gated by the single
+`lux.network/threshold/protocols/slhdsa-tee/pool.go`, gated by the single
 profile function `magnetarRefuseUnderStrictPQ` in
-`luxfi/threshold/pkg/thresholdd/magnetar.go` (mirrors the precompile
+`lux.network/threshold/pkg/thresholdd/magnetar.go` (mirrors the precompile
 `contract.RefuseUnderStrictPQ` discipline: ONE function, ONE place, ONE
 refusal sentinel `slhdsatee.ErrMagnetarNoTEEAttestation`).
 
@@ -84,7 +84,7 @@ wire through the same pool contract once shipped (an addition to
 `KnownIssuers = {"amd.sev.snp"}`.
 
 **Verification gates (BUILD + PASS under `-race`).** As of the
-`luxfi/zap` bump to v0.3.1 in `luxfi/threshold` (which restores the
+`lux.network/zap` bump to v0.3.1 in `lux.network/threshold` (which restores the
 `NodeConfig.TLS` field that `pkg/thresholdd` needs to build), the five
 gates build and pass under `-race`:
 
@@ -94,7 +94,7 @@ gates build and pass under `-race`:
 - `TestMagnetarCombine_TwoOfThreeAttestedCombiners_MatchSig` --- PASS (~94s)
 - `TestMagnetarCombine_SignatureDivergence_HardRefusal` --- PASS (~91s)
 
-(`ok github.com/luxfi/threshold/pkg/thresholdd` ~487s under `-race`.)
+(`ok lux.network/threshold/pkg/thresholdd` ~487s under `-race`.)
 These gates exercise the profile refusal, attestation freshness, t-of-n
 agreement, and divergence-refusal logic. They do NOT change the trust
 model: the seed is reconstructed inside the enclave.
